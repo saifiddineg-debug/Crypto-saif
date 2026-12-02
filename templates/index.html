@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Crypto Saif | رادار Binance Alpha</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Crypto Saif الرئيسية">
+        <span class="brand-mark">C</span><span><b>CRYPTO SAIF</b><small>BINANCE ALPHA RADAR</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="live"><i></i> مراقبة السوق</span>
+        <button id="sound-toggle" class="icon-btn" type="button" title="تشغيل التنبيهات الصوتية">🔔 <span>الصوت</span></button>
+        <button id="settings-open" class="icon-btn" type="button">⚙ <span>الإعدادات</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> مراقبة Binance Alpha</div>
+          <h1>رادار <span>الفرص الصاعدة</span></h1>
+          <p>إشارات شراء افتراضية فقط · لا ينفذ التطبيق أي صفقات</p>
+        </div>
+        <div class="hero-side">
+          <div class="status-pill"><span id="status-dot" class="dot"></span><span id="scan-status">جارٍ الاتصال...</span></div>
+          <button id="scan-now" class="primary-btn" type="button">↻ <span>فحص الآن</span></button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="ملخص الأداء">
+        <article class="stat-card"><span class="stat-icon blue">◈</span><div><small>عملات مرصودة</small><strong id="asset-count">—</strong></div><span class="stat-note">Binance Alpha</span></article>
+        <article class="stat-card"><span class="stat-icon green">↗</span><div><small>صفقات رابحة</small><strong id="wins">—</strong></div><span class="stat-note positive">افتراضية</span></article>
+        <article class="stat-card"><span class="stat-icon red">↘</span><div><small>صفقات خاسرة</small><strong id="losses">—</strong></div><span class="stat-note">افتراضية</span></article>
+        <article class="stat-card"><span class="stat-icon violet">%</span><div><small>نسبة الفوز</small><strong id="win-rate">—</strong></div><span class="stat-note">من المغلقة</span></article>
+      </section>
+
+      <section class="toolbar">
+        <div class="section-title"><span class="title-mark"></span><div><h2>سوق العملات</h2><p>الإشارات الصاعدة فقط · <span id="last-updated">بانتظار البيانات</span></p></div></div>
+        <div class="filters">
+          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن عملة..." autocomplete="off"></label>
+          <label class="threshold-label">حد الإشارة
+            <select id="threshold"><option value="70">70%</option><option value="50">50%</option><option value="40">40%</option></select>
+          </label>
+        </div>
+      </section>
+
+      <div id="error-banner" class="error-banner hidden"></div>
+      <section class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>الأصل</th><th>السعر</th><th>حجم 24س</th><th>15 دقيقة</th><th>ساعة</th><th>4 ساعات</th><th>السيولة</th></tr></thead>
+            <tbody id="market-body"><tr><td colspan="7" class="empty">يتم جلب قائمة Binance Alpha وأحدث البيانات...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span>تحديث العرض كل 5 ثوانٍ · فحص السوق كل 90 ثانية</span><span id="shown-count">0 أصل</span></div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel">
+          <div class="panel-heading"><div><span class="title-mark"></span><h2>آخر الإشارات</h2></div><span class="subtle">شراء افتراضي</span></div>
+          <div id="signals-list" class="signals-list"><div class="empty">لا توجد إشارة جديدة بعد</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><span class="title-mark"></span><h2>سجل الصفقات</h2></div><span class="subtle">محفوظ محليًا</span></div>
+          <div id="trades-list" class="trades-list"><div class="empty">سيظهر السجل هنا بعد ظهور الإشارات</div></div>
+        </div>
+      </section>
+      <p class="disclaimer">درجة الترشيح ليست احتمال نجاح أو ضمانًا للربح. التداول عالي المخاطر؛ هذه لوحة متابعة تجريبية ولا تقدم نصيحة مالية.</p>
+    </main>
+    <footer><span>CRYPTO SAIF</span><span>بيانات السوق من Binance Alpha · تداول افتراضي فقط</span></footer>
+  </div>
+
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <section class="modal-card">
+      <button class="modal-close" type="button" data-close aria-label="إغلاق">×</button>
+      <div class="eyebrow">التنبيهات والخصوصية</div><h2 id="modal-title">إعدادات الرادار</h2>
+      <label class="form-label">حد الإشارة
+        <select id="modal-threshold"><option value="70">70% — أكثر انتقائية</option><option value="50">50%</option><option value="40">40% — إشارات أكثر</option></select>
+      </label>
+      <div class="divider"></div>
+      <h3>تنبيهات Telegram <span class="optional">اختياري</span></h3>
+      <p class="form-help">أدخل Bot Token وChat ID. تُرسل رسالة اختبار عند الحفظ. لا نخزن التوكن بقاعدة البيانات؛ يبقى بذاكرة الخادم حتى إيقافه.</p>
+      <label class="form-label">Bot Token<input id="telegram-token" type="password" placeholder="123456:ABC..." autocomplete="new-password"></label>
+      <label class="form-label">Chat ID<input id="telegram-chat" type="text" placeholder="معرف المحادثة"></label>
+      <div class="security-note">🔒 شغّل التطبيق محليًا فقط. لا تشارك التوكن ولا تستضف هذه الصفحة علنًا.</div>
+      <div class="modal-actions"><button id="telegram-clear" class="secondary-btn" type="button">فصل Telegram</button><button id="settings-save" class="primary-btn" type="button">حفظ الإعدادات</button></div>
+      <p id="settings-message" class="form-message" aria-live="polite"></p>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
